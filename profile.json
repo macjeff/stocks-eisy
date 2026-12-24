@@ -1,0 +1,310 @@
+{
+  "editors": [
+    {
+      "id": "ED_CONTROLLER_ST",
+      "ranges": [
+        {
+          "subset": "0,1",
+          "uom": "25",
+          "names": {
+            "0": "Not Connected",
+            "1": "Connected"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp_symbol",
+      "ranges": [
+        {
+          "subset": "0",
+          "uom": "25",
+          "names": {
+            "0": "-"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp_price",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 1000000,
+          "step": 0.01,
+          "prec": 2
+        }
+      ]
+    },
+    {
+      "id": "sp_chg",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": -1000000,
+          "max": 1000000,
+          "step": 0.01,
+          "prec": 2
+        }
+      ]
+    },
+    {
+      "id": "sp_pct",
+      "ranges": [
+        {
+          "uom": "51",
+          "min": -100,
+          "max": 10000,
+          "step": 0.01,
+          "prec": 2
+        }
+      ]
+    },
+    {
+      "id": "sp_vol",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 100000000000,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "sp_shares",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 1000000000,
+          "step": 0.01,
+          "prec": 2
+        }
+      ]
+    },
+    {
+      "id": "sp_pos",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 1000000000000,
+          "step": 0.01,
+          "prec": 2
+        }
+      ]
+    },
+    {
+      "id": "sp_poschg",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": -1000000000000,
+          "max": 1000000000000,
+          "step": 0.01,
+          "prec": 2
+        }
+      ]
+    },
+    {
+      "id": "sp_market",
+      "ranges": [
+        {
+          "subset": "0,1,2,3,4",
+          "uom": "25",
+          "names": {
+            "0": "Market Closed",
+            "1": "Pre-Market",
+            "2": "Market Open",
+            "3": "After Hours",
+            "4": "Lookup Failed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp_company",
+      "ranges": [
+        {
+          "subset": "0",
+          "uom": "25",
+          "names": {
+            "0": "-"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp_alert",
+      "ranges": [
+        {
+          "subset": "0,1,2",
+          "uom": "25",
+          "names": {
+            "0": "None",
+            "1": "Up Alert",
+            "2": "Down Alert"
+          }
+        }
+      ]
+    }
+  ],
+  "nodedefs": [
+    {
+      "id": "controller",
+      "name": "Stocks",
+      "icon": "GenericCtl",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Status",
+          "editor": "ED_CONTROLLER_ST"
+        },
+        {
+          "id": "GV1",
+          "name": "Total Value ($)",
+          "editor": "sp_pos"
+        },
+        {
+          "id": "GV2",
+          "name": "Total Change Today ($)",
+          "editor": "sp_poschg"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "REFRESH",
+            "name": "Update All Now",
+            "native": "false"
+          },
+          {
+            "id": "RESTART",
+            "name": "Restart Plugin",
+            "native": "false"
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "stock",
+      "name": "Stock",
+      "icon": "Sensor",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Stock Symbol",
+          "editor": "sp_symbol"
+        },
+        {
+          "id": "GV16",
+          "name": "Company",
+          "editor": "sp_company"
+        },
+        {
+          "id": "GV15",
+          "name": "Price ($)",
+          "editor": "sp_price"
+        },
+        {
+          "id": "GV14",
+          "name": "Market",
+          "editor": "sp_market"
+        },
+        {
+          "id": "GV1",
+          "name": "Pre-Market Price ($)",
+          "editor": "sp_price"
+        },
+        {
+          "id": "GV2",
+          "name": "After-Hours Price ($)",
+          "editor": "sp_price"
+        },
+        {
+          "id": "GV3",
+          "name": "Change Today ($)",
+          "editor": "sp_chg"
+        },
+        {
+          "id": "GV4",
+          "name": "Change Today",
+          "editor": "sp_pct"
+        },
+        {
+          "id": "GV5",
+          "name": "Previous Close ($)",
+          "editor": "sp_price"
+        },
+        {
+          "id": "GV6",
+          "name": "52-Week High ($)",
+          "editor": "sp_price"
+        },
+        {
+          "id": "GV7",
+          "name": "52-Week Low ($)",
+          "editor": "sp_price"
+        },
+        {
+          "id": "GV8",
+          "name": "Day High ($)",
+          "editor": "sp_price"
+        },
+        {
+          "id": "GV9",
+          "name": "Day Low ($)",
+          "editor": "sp_price"
+        },
+        {
+          "id": "GV10",
+          "name": "Volume",
+          "editor": "sp_vol"
+        },
+        {
+          "id": "GV11",
+          "name": "Shares Owned",
+          "editor": "sp_shares"
+        },
+        {
+          "id": "GV12",
+          "name": "Value of Shares ($)",
+          "editor": "sp_pos"
+        },
+        {
+          "id": "GV13",
+          "name": "Shares Change Today ($)",
+          "editor": "sp_poschg"
+        },
+        {
+          "id": "GV17",
+          "name": "Alert",
+          "editor": "sp_alert"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "UPDATE",
+            "name": "Update Now",
+            "native": "false"
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    }
+  ],
+  "linkdefs": []
+}
